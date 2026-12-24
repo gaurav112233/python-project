@@ -25,9 +25,9 @@ cmd ["python","app.py"]
 # 1. Why Copy requirements.txt First? (Docker Layer Caching)
 
 # Docker builds an image step-by-step, saving each instruction (COPY, RUN, etc.) as a cached "layer." When you rebuild an image later, 
-Docker reuses cached layers until it hits a step where something changed—after that point, it must re-run every subsequent step from scratch.
+# Docker reuses cached layers until it hits a step where something changed—after that point, it must re-run every subsequent step from scratch.
 # • Without copying requirements.txt first (COPY . . at the top): Every time you change a single line of code in app.py, the COPY . . layer changes. 
-This forces Docker to throw away the cache and re-download and reinstall all your Python libraries every single time you build.
+# This forces Docker to throw away the cache and re-download and reinstall all your Python libraries every single time you build.
 # • With COPY requirements.txt . first:
 # 	1. Docker checks if requirements.txt has changed since the last build.
 # 	2. If you only edited app.py, requirements.txt is unchanged—so Docker skips pip install completely and finishes in seconds.
