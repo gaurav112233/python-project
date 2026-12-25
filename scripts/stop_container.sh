@@ -1,12 +1,13 @@
 #!/bin/bash
 set -e
 
-# Find any running container using port 5000
-EXISTING_CONTAINERS=$(docker ps -q --filter "publish=5000")
+# Find container IDs (replace with your image/container name if running multiple apps)
+CONTAINER_IDS=$(docker ps -q)
 
-if [ -n "$EXISTING_CONTAINERS" ]; then
-    echo "Stopping and removing container(s): $EXISTING_CONTAINERS"
-    docker rm -f $EXISTING_CONTAINERS
+if [ -n "$CONTAINER_IDS" ]; then
+  echo "Stopping running containers: $CONTAINER_IDS"
+  docker stop $CONTAINER_IDS
+  docker rm $CONTAINER_IDS
 else
-    echo "No running container found on port 5000."
+  echo "No running container found."
 fi
