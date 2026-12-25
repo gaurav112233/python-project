@@ -1,14 +1,12 @@
 #!/bin/bash
 set -e
 
-# Find the container ID of the currently running app
-CONTAINER_ID=$(docker ps -q --filter "ancestor=gauravshelke4622/simple-python-flask-app")
+# Find any running container using port 5000
+EXISTING_CONTAINERS=$(docker ps -q --filter "publish=5000")
 
-# Stop and remove the container if it is running
-if [ -n "$CONTAINER_ID" ]; then
-    echo "Stopping container $CONTAINER_ID..."
-    docker stop "$CONTAINER_ID"
-    docker rm "$CONTAINER_ID"
+if [ -n "$EXISTING_CONTAINERS" ]; then
+    echo "Stopping and removing container(s): $EXISTING_CONTAINERS"
+    docker rm -f $EXISTING_CONTAINERS
 else
-    echo "No running container found."
+    echo "No running container found on port 5000."
 fi
